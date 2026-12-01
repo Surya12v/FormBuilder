@@ -1,0 +1,158 @@
+/* WorkSphere skeleton kit. Colours from --ee-* tokens; shimmer = transform only. */
+
+.ws-bone {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  flex: none;
+  max-width: 100%;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ee-border) 80%, var(--ee-surface));
+}
+.ws-bone--circle { border-radius: 50%; }
+.ws-bone--dark { background: var(--ee-on-ink-active); }
+
+/* shimmer: a soft highlight sliding across (translateX only) */
+.ws-bone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, var(--ee-shimmer) 50%, transparent 100%);
+  animation: ws-shimmer 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+.ws-bone--dark::after {
+  background: linear-gradient(90deg, transparent 0%, var(--ee-on-ink-active) 50%, transparent 100%);
+}
+@keyframes ws-shimmer {
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-bone::after { animation: none; display: none; }
+}
+
+.ws-skel { width: 100%; }
+.ws-skel__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ws-skel-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ws-skel-stack { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+
+/* table */
+.ws-skel-table__toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.ws-skel-table__spacer { flex: 1; }
+.ws-skel-table__grid {
+  display: grid;
+  border: 1px solid var(--ee-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ws-skel-table__head {
+  display: flex;
+  align-items: center;
+  min-height: 48px; /* matches the data grid's header row, so nothing shifts when it loads */
+  padding: 0 14px;
+  background: var(--ee-canvas);
+  border-bottom: 1px solid var(--ee-border);
+}
+/* header bones need more contrast on the tinted header row */
+.ws-skel-table__head .ws-bone { background: var(--ee-border-strong); }
+.ws-skel-table__cell {
+  padding: 14px;
+  border-bottom: 1px solid var(--ee-border);
+}
+
+/* form */
+.ws-skel-form__grid { display: grid; gap: 18px 20px; }
+.ws-skel-form__field { display: flex; flex-direction: column; gap: 8px; }
+.ws-skel-form__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+@media (max-width: 640px) {
+  .ws-skel-form__grid { grid-template-columns: 1fr !important; }
+}
+
+/* cards */
+.ws-skel-cards { display: grid; gap: 12px; }
+.ws-skel-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--ee-border);
+  border-radius: 12px;
+  background: var(--ee-surface);
+}
+.ws-skel-bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 10px;
+  min-height: 180px;
+}
+
+/* list */
+.ws-skel-list { display: flex; flex-direction: column; }
+.ws-skel-list__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ee-border);
+}
+.ws-skel-list__row:first-of-type { border-top: 0; }
+
+/* detail */
+.ws-skel-detail { display: flex; flex-direction: column; gap: 24px; }
+.ws-skel-detail__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+
+/* page */
+.ws-skel-page { padding: 20px 24px; }
+.ws-skel-page__title { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+
+/* app boot */
+.ws-skel-shell {
+  display: grid;
+  grid-template-columns: var(--ee-rail-w, 72px) 1fr;
+  height: 100vh;
+  background: var(--ee-canvas);
+}
+.ws-skel-shell__side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  background: var(--ee-ink);
+}
+.ws-skel-shell__main { display: flex; flex-direction: column; min-width: 0; }
+.ws-skel-shell__top {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 560px) 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding: 0 24px;
+  background: var(--ee-canvas);
+  border-bottom: 1px solid var(--ee-border);
+}
+.ws-skel-shell__page {
+  flex: 1;
+  margin: 16px 20px 20px;
+  background: var(--ee-surface);
+  border: 1px solid var(--ee-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .ws-skel-shell { grid-template-columns: 1fr; }
+  .ws-skel-shell__side { display: none; }
+}

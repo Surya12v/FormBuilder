@@ -1,0 +1,137 @@
+/*
+ * WorkSphere type system. Headings and KPI figures: Plus Jakarta Sans (600/700). UI, navigation, forms, tables: Inter.
+ * Every size, weight, tracking and line-height below is a CSS variable generated from tokens.js (`typeScale`,
+ * `font`), so changing one number there restyles every screen that uses these classes.
+ */
+
+/* ---------- body: Inter ---------- */
+html,
+body {
+  font-family: var(--ee-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* numbers line up in tables and grids */
+.ant-table,
+.ant-statistic-content,
+[class*='ag-theme-'] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- headings (family only for existing screens; they keep their own sizes) ---------- */
+h1, h2, h3, h4,
+h1.ant-typography, h2.ant-typography, h3.ant-typography, h4.ant-typography,
+.ant-typography h1, .ant-typography h2, .ant-typography h3, .ant-typography h4,
+.ant-modal-title,
+.ant-drawer-title,
+.ant-card-head-title,
+.ant-result-title,
+.ws-display,
+/* hand-built screens */
+.ws-today__line,
+.ws-big,
+.ws-leave__num,
+.ws-fb__name,
+.ws-fb-section__title,
+.ws-fb-palette__title,
+.ws-fb-insp__title,
+.ws-fb-empty__title,
+.ws-orgs__title,
+.ee-login__title,
+.responsive-title,
+.header-title,
+.section-title,
+.card-title {
+  font-family: var(--ee-font-display) !important;
+  font-weight: var(--ee-fw-card-title) !important;
+  letter-spacing: var(--ee-ls-card-title);
+}
+
+.ws-fb .ws-fb-section__input.ant-input {
+  font-family: var(--ee-font-display);
+  font-weight: var(--ee-fw-card-title);
+}
+
+/* ---------- reusable scale (new home page + navigation; other screens adopt these one by one) ---------- */
+.ws-page-title {
+  margin: 0;
+  font-family: var(--ee-font-display);
+  font-size: var(--ee-fs-page-title);
+  font-weight: var(--ee-fw-page-title);
+  letter-spacing: var(--ee-ls-page-title);
+  line-height: var(--ee-lh-page-title);
+  color: var(--ee-text);
+}
+.ws-card-title {
+  margin: 0;
+  font-family: var(--ee-font-display);
+  font-size: var(--ee-fs-card-title);
+  font-weight: var(--ee-fw-card-title);
+  letter-spacing: var(--ee-ls-card-title);
+  line-height: var(--ee-lh-card-title);
+  color: var(--ee-text);
+}
+.ws-kpi {
+  margin: 0;
+  font-family: var(--ee-font-display);
+  font-size: var(--ee-fs-kpi);
+  font-weight: var(--ee-fw-kpi);
+  letter-spacing: var(--ee-ls-kpi);
+  line-height: var(--ee-lh-kpi);
+  font-variant-numeric: tabular-nums;
+  color: var(--ee-text);
+}
+.ws-nav-text {
+  font-family: var(--ee-font);
+  font-size: var(--ee-fs-nav);
+  font-weight: var(--ee-fw-nav);
+  letter-spacing: var(--ee-ls-nav);
+  line-height: var(--ee-lh-nav);
+}
+.ws-th {
+  font-family: var(--ee-font);
+  font-size: var(--ee-fs-th);
+  font-weight: var(--ee-fw-th);
+  letter-spacing: var(--ee-ls-th);
+  line-height: var(--ee-lh-th);
+  text-transform: uppercase;
+  color: var(--ee-text-subtle);
+}
+.ws-td {
+  font-family: var(--ee-font);
+  font-size: var(--ee-fs-td);
+  font-weight: var(--ee-fw-td);
+  letter-spacing: var(--ee-ls-td);
+  line-height: var(--ee-lh-td);
+  color: var(--ee-text);
+}
+/* ids, dates, hours, salary */
+.ws-num {
+  font-variant-numeric: tabular-nums;
+}
+.ws-helper {
+  font-family: var(--ee-font);
+  font-size: var(--ee-fs-helper);
+  font-weight: var(--ee-fw-helper);
+  letter-spacing: var(--ee-ls-helper);
+  line-height: var(--ee-lh-helper);
+  color: var(--ee-text-subtle);
+}
+
+/* ---------- eyebrow labels (legacy screens only; the new shell and home do not use mono) ---------- */
+.ws-eyebrow,
+.ws-tile__title,
+.ws-fb-group-label,
+.ws-fb-subhead {
+  font-family: var(--ee-font-mono) !important;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- code-like text ---------- */
+code, kbd, samp, pre {
+  font-family: var(--ee-font-mono);
+}

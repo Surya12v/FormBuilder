@@ -1,0 +1,32 @@
+/* Hugeicons sit on the text baseline like antd icons did. */
+.ee-icon {
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
+/* Continuous loading spinner: linear timing is allowed for spinners. */
+.ee-icon--spin {
+  animation: ee-icon-spin 1s linear infinite;
+}
+
+@keyframes ee-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No rotation; a soft opacity pulse still says "working". */
+  .ee-icon--spin {
+    animation: ee-icon-pulse 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+  }
+
+  @keyframes ee-icon-pulse {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.45;
+    }
+  }
+}

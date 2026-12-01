@@ -1,0 +1,487 @@
+/*
+ * Studio shell (shared/ui/studio). Generic: no form- or automation-specific rules here.
+ * Colours only from --ee-* variables. Only transform + opacity animate; CSS transitions are
+ * limited to colour / border feedback (200ms, enter curve).
+ */
+
+.ws-studio {
+  --ws-studio-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ws-studio-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ee-text);
+  background: var(--ee-surface);
+}
+
+/* --------------------------------- app bar --------------------------------- */
+.ws-studio-appbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 14px 6px 10px;
+}
+.ws-studio-appbar__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: var(--ee-primary);
+  background: var(--ee-primary-subtle);
+}
+.ws-studio-appbar__doc { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1; }
+.ws-studio-appbar__docmain { display: flex; flex-direction: column; min-width: 0; }
+.ws-studio .ws-studio-appbar__name.ant-input {
+  max-width: 100%;
+  min-width: 120px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-family: var(--ee-font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 19px;
+  letter-spacing: 0.005em;
+  color: var(--ee-text);
+  transition: border-color 200ms var(--ws-studio-ease), background-color 200ms var(--ws-studio-ease);
+}
+.ws-studio .ws-studio-appbar__name.ant-input:hover { border-color: var(--ee-border); }
+.ws-studio .ws-studio-appbar__name.ant-input:focus { border-color: var(--ee-primary); background: var(--ee-surface); box-shadow: 0 0 0 3px var(--ee-primary-subtle); }
+.ws-studio .ws-studio-appbar__name.ant-input::placeholder { color: var(--ee-text-subtle); }
+
+.ws-studio-appbar__menus { display: flex; align-items: center; gap: 0; margin-left: 1px; }
+.ws-studio-appbar__menuword {
+  height: 24px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ee-text-muted);
+  cursor: pointer;
+  transition: background-color 200ms var(--ws-studio-ease), color 200ms var(--ws-studio-ease);
+}
+.ws-studio-appbar__menuword:hover { background: var(--ee-canvas-sunken); color: var(--ee-text); }
+.ws-studio-appbar__menuword.is-open { background: var(--ee-primary-subtle); color: var(--ee-primary); }
+.ws-studio-appbar__menuword:focus-visible { outline: 2px solid var(--ee-primary); outline-offset: 1px; }
+.ws-studio-appbar__menuword.is-icon { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 8px; color: var(--ee-text); }
+
+.ws-studio-appbar__right { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+.ws-studio-appbar__right .ant-btn { display: inline-flex; align-items: center; gap: 6px; }
+.ws-studio-appbar__more.ant-btn { width: 36px; padding: 0; justify-content: center; color: var(--ee-text-muted); }
+
+/* --------------------------------- toolbar --------------------------------- */
+.ws-studio__toolbar-row {
+  flex: none;
+  padding: 2px 12px 10px;
+  border-bottom: 1px solid var(--ee-border);
+}
+.ws-studio-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid var(--ee-border);
+  border-radius: 999px;
+  background: var(--ee-canvas);
+}
+.ws-studio-toolbar__tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ws-studio-toolbar__tools::-webkit-scrollbar { display: none; }
+.ws-studio-toolbar__right { display: flex; align-items: center; gap: 6px; flex: none; }
+.ws-studio-toolbar__divider { flex: none; width: 1px; height: 20px; margin: 0 6px; background: var(--ee-border-strong); }
+
+.ws-studio-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 34px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ee-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms var(--ws-studio-ease), color 200ms var(--ws-studio-ease);
+}
+.ws-studio-tool svg { flex: none; color: var(--ee-text-muted); transition: color 200ms var(--ws-studio-ease); }
+.ws-studio-tool:hover:not(:disabled) { background: var(--ee-surface); color: var(--ee-text); }
+.ws-studio-tool:hover:not(:disabled) svg { color: var(--ee-text); }
+.ws-studio-tool.is-active,
+.ws-studio-tool.ant-dropdown-open { background: var(--ee-primary-subtle); color: var(--ee-primary); }
+.ws-studio-tool.is-active svg,
+.ws-studio-tool.ant-dropdown-open svg { color: var(--ee-primary); }
+.ws-studio-tool:disabled { opacity: 0.4; cursor: not-allowed; }
+.ws-studio-tool:focus-visible { outline: 2px solid var(--ee-primary); outline-offset: 1px; }
+.ws-studio-tool.is-icon { width: 34px; padding: 0; justify-content: center; }
+.ws-studio-tool.is-tight { width: 28px; height: 28px; }
+.ws-studio-tool__caret { margin-left: -2px; }
+.ws-studio-tool-wrap { display: inline-flex; flex: none; }
+
+.ws-studio-zoom,
+.ws-studio-nav { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.ws-studio-zoom__value,
+.ws-studio-nav__label {
+  min-width: 52px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--ee-border);
+  border-radius: 8px;
+  background: var(--ee-surface);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ee-text);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 200ms var(--ws-studio-ease);
+}
+span.ws-studio-nav__label { display: inline-grid; place-items: center; cursor: default; }
+.ws-studio-zoom__value:hover,
+.ws-studio-nav__label:hover { border-color: var(--ee-border-strong); }
+.ws-studio-zoom__value:focus-visible,
+.ws-studio-nav__label:focus-visible { outline: 2px solid var(--ee-primary); outline-offset: 1px; }
+.ws-studio-nav__label { font-weight: 500; }
+.ws-studio-nav__short { display: none; }
+
+.ws-studio-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--ee-border);
+  border-radius: 999px;
+  background: var(--ee-surface);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ee-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 200ms var(--ws-studio-ease), background-color 200ms var(--ws-studio-ease);
+}
+.ws-studio-toggle svg { color: var(--ee-text-muted); }
+.ws-studio-toggle:hover { border-color: var(--ee-border-strong); }
+.ws-studio-toggle:focus-visible { outline: 2px solid var(--ee-primary); outline-offset: 1px; }
+.ws-studio-toggle__track {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--ee-border-strong);
+  transition: background-color 200ms var(--ws-studio-ease);
+}
+.ws-studio-toggle.is-on .ws-studio-toggle__track { background: var(--ee-primary); }
+.ws-studio-toggle__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ee-surface);
+}
+
+/* ---------------------------------- body ----------------------------------- */
+.ws-studio__body { flex: 1; min-height: 0; display: flex; }
+.ws-studio__main { position: relative; flex: 1; min-width: 0; }
+.ws-studio__slot {
+  flex: none;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-left: 1px solid var(--ee-border);
+  background: var(--ee-surface);
+}
+.ws-studio__slot-inner { height: 100%; }
+
+/* --------------------------------- canvas ---------------------------------- */
+/* Infinite dotted plane (StudioCanvas). The world layer is moved with one transform; the dot
+   grid's size/position are written by StudioCanvas so the dots travel with the sheet. */
+.ws-studio-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ee-canvas-sunken);
+}
+.ws-studio-canvas__viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  background-color: var(--ee-canvas-sunken);
+  background-image: radial-gradient(circle at 1px 1px, var(--ee-border-strong) 1px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+.ws-studio-canvas__viewport.is-panning { cursor: grabbing; }
+.ws-studio-canvas__viewport.is-pan-ready { cursor: grab; }
+.ws-studio-canvas__viewport.is-pan-ready .ws-studio-sheet-group { pointer-events: none; }
+.ws-studio-canvas__viewport.is-panning .ws-studio-sheet-group { pointer-events: none; }
+.ws-studio-canvas__world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+.ws-studio-sheet-group { position: absolute; top: 0; left: 0; cursor: auto; user-select: text; }
+.ws-studio-canvas__viewport.is-panning .ws-studio-canvas__world,
+.ws-studio-canvas__viewport.is-pan-ready .ws-studio-canvas__world { will-change: transform; }
+
+/* floating overlays: zoom cluster (bottom-left), minimap (bottom-right) */
+.ws-studio-canvas__hud { position: absolute; bottom: 14px; z-index: 2; }
+.ws-studio-canvas__hud.is-left { left: 14px; }
+.ws-studio-canvas__hud.is-right { right: 14px; }
+.ws-studio-canvas-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 38px;
+  padding: 0 5px;
+  border: 1px solid var(--ee-border);
+  border-radius: 999px;
+  background: var(--ee-surface);
+  box-shadow: 0 4px 16px var(--ee-shadow);
+}
+.ws-studio-canvas-controls__value {
+  min-width: 50px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ee-text);
+  cursor: pointer;
+  transition: background-color 200ms var(--ws-studio-ease);
+}
+.ws-studio-canvas-controls__value:hover,
+.ws-studio-canvas-controls__value.ant-dropdown-open { background: var(--ee-canvas-sunken); }
+.ws-studio-canvas-controls__value:focus-visible { outline: 2px solid var(--ee-primary); outline-offset: 1px; }
+.ws-studio-canvas-controls__divider { width: 1px; height: 18px; margin: 0 3px; background: var(--ee-border); }
+.ws-studio-minimap {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--ee-border);
+  border-radius: 10px;
+  background: var(--ee-canvas-sunken);
+  box-shadow: 0 4px 16px var(--ee-shadow);
+  line-height: 0;
+}
+.ws-studio-minimap svg { display: block; cursor: pointer; touch-action: none; }
+.ws-studio-minimap__sheet { fill: var(--ee-surface); stroke: var(--ee-border-strong); stroke-width: 1; }
+.ws-studio-minimap__block { fill: var(--ee-canvas-sunken); stroke: var(--ee-border); stroke-width: 0.75; }
+.ws-studio-minimap__view {
+  fill: var(--ee-primary);
+  fill-opacity: 0.08;
+  stroke: var(--ee-primary);
+  stroke-width: 1.5;
+}
+
+.ws-studio-sheet {
+  position: relative;
+  min-height: 240px;
+  padding: 28px 28px 32px;
+  border: 1px solid var(--ee-border);
+  border-radius: 12px;
+  background: var(--ee-surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ee-ink) 5%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--ee-ink) 12%, transparent);
+  transition: border-color 200ms var(--ws-studio-ease), box-shadow 200ms var(--ws-studio-ease);
+}
+.ws-studio-sheet.is-selected {
+  border-color: var(--ee-primary);
+  box-shadow: 0 0 0 3px var(--ee-primary-subtle), 0 8px 24px -12px color-mix(in srgb, var(--ee-ink) 12%, transparent);
+}
+.ws-studio-sheet__footer {
+  padding: 12px 4px 0;
+  font-size: 12px;
+  color: var(--ee-text-subtle);
+  text-align: center;
+}
+
+/* --------------------------------- panels ---------------------------------- */
+.ws-studio-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.ws-studio-panel__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 52px;
+  padding: 10px 10px 8px 16px;
+}
+.ws-studio-panel__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--ee-font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 17px;
+  letter-spacing: 0.005em;
+  color: var(--ee-text);
+}
+.ws-studio-panel__search { flex: none; padding: 0 12px 10px; }
+.ws-studio-panel__search .ant-input-prefix { color: var(--ee-text-subtle); }
+.ws-studio-panel__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--ee-border); }
+.ws-studio-panel__foot { flex: none; padding: 10px 12px; border-top: 1px solid var(--ee-border); }
+
+.ws-studio-iconbtn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ee-text-muted);
+  cursor: pointer;
+  transition: background-color 200ms var(--ws-studio-ease), color 200ms var(--ws-studio-ease);
+}
+.ws-studio-iconbtn:hover { background: var(--ee-canvas-sunken); color: var(--ee-text); }
+.ws-studio-iconbtn:focus-visible { outline: 2px solid var(--ee-primary); outline-offset: 1px; }
+
+/* ---------------------------------- rail ----------------------------------- */
+.ws-studio-rail {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 76px;
+  padding: 8px 6px;
+  border-left: 1px solid var(--ee-border);
+  background: var(--ee-surface);
+}
+.ws-studio-rail__tabs { display: flex; flex-direction: column; gap: 4px; }
+.ws-studio-rail__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 64px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  color: var(--ee-text-muted);
+  cursor: pointer;
+  transition: background-color 200ms var(--ws-studio-ease), color 200ms var(--ws-studio-ease);
+}
+.ws-studio-rail__tab:hover { background: var(--ee-canvas-sunken); color: var(--ee-text); }
+.ws-studio-rail__tab.is-active { background: var(--ee-primary-subtle); color: var(--ee-primary); }
+.ws-studio-rail__tab:focus-visible,
+.ws-studio-rail__collapse:focus-visible { outline: 2px solid var(--ee-primary); outline-offset: -2px; }
+.ws-studio-rail__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 500; }
+.ws-studio-rail__collapse {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ee-text-muted);
+  cursor: pointer;
+  transition: background-color 200ms var(--ws-studio-ease), color 200ms var(--ws-studio-ease);
+}
+.ws-studio-rail__collapse:hover { background: var(--ee-canvas-sunken); color: var(--ee-text); }
+
+/* -------------------------------- drawer (<900) ---------------------------- */
+.ws-studio-drawer .ant-drawer-body { padding: 0; }
+.ws-studio-drawer .ant-drawer-header { display: none; }
+.ws-studio-drawer .ant-drawer-content { border-radius: 12px 12px 0 0; }
+.ws-studio-drawer .ant-drawer-content-wrapper[class*='-enter'],
+.ws-studio-drawer .ant-drawer-content-wrapper[class*='-appear'] { transition-duration: 300ms !important; transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important; }
+.ws-studio-drawer .ant-drawer-content-wrapper[class*='-leave'] { transition-duration: 180ms !important; transition-timing-function: cubic-bezier(0.4, 0, 1, 1) !important; }
+.ws-studio-drawer .ant-drawer-mask[class*='-leave'] { transition-duration: 150ms !important; }
+
+/* ------------------------------ menus / popups ----------------------------- */
+.ws-studio-pop .ant-dropdown-menu,
+.ws-studio-pop.ant-dropdown-menu-submenu .ant-dropdown-menu { min-width: 232px; padding: 6px; border: 1px solid var(--ee-border); border-radius: 10px; }
+.ws-studio-pop .ant-dropdown-menu { max-height: min(62vh, 560px); overflow-y: auto; }
+.ws-studio-pop .ant-dropdown-menu-item,
+.ws-studio-pop .ant-dropdown-menu-submenu-title { min-height: 34px; border-radius: 7px; font-size: 13px; }
+.ws-studio-pop .ant-dropdown-menu-item-group-title { font-family: var(--ee-font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ee-text-subtle); }
+.ws-studio-menu__tick,
+.ws-studio-menu__icon { display: inline-grid; place-items: center; width: 16px; color: var(--ee-text-muted); }
+.ws-studio-menu__tick { color: var(--ee-primary); }
+.ws-studio-kbd {
+  margin-left: 18px;
+  font-family: var(--ee-font-mono);
+  font-size: 11px;
+  color: var(--ee-text-subtle);
+  white-space: nowrap;
+}
+.ws-studio-kbd.is-dark { margin-left: 6px; color: inherit; opacity: 0.7; }
+.ws-studio-pop .ant-dropdown-menu-item-disabled .ws-studio-kbd { opacity: 0.6; }
+
+/* menus: enter 200ms decelerate, exit 150ms accelerate (antd's own keyframes are transform + opacity) */
+.ws-studio-pop[class*='-enter'],
+.ws-studio-pop[class*='-appear'] { animation-duration: 200ms !important; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important; }
+.ws-studio-pop[class*='-leave'] { animation-duration: 150ms !important; animation-timing-function: cubic-bezier(0.4, 0, 1, 1) !important; }
+
+/* ------------------------------- responsive -------------------------------- */
+@media (max-width: 1099.98px) {
+  .ws-studio-tool__label:not(.is-keep) { display: none; }
+  .ws-studio-tool:not(.is-icon) { padding: 0 9px; }
+  .ws-studio-nav__long { display: none; }
+  .ws-studio-nav__short { display: inline; }
+}
+@media (max-width: 899.98px) {
+  .ws-studio-appbar { padding: 8px 10px 6px 8px; gap: 6px; }
+  .ws-studio-appbar__icon { display: none; }
+  .ws-studio__toolbar-row { padding: 2px 8px 8px; }
+  .ws-studio-toolbar { gap: 4px; }
+  .ws-studio-toolbar__divider { margin: 0 2px; }
+  .ws-studio-rail { width: 64px; padding: 6px 4px; }
+  .ws-studio-sheet { padding: 20px 18px 24px; }
+}
+
+/* --------------------------------- reduced motion -------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ws-studio *, .ws-studio *::before { transition: none !important; }
+  .ws-studio-pop[class*='-enter'],
+  .ws-studio-pop[class*='-appear'],
+  .ws-studio-pop[class*='-leave'] { animation-name: ws-studio-fade !important; }
+  .ws-studio-pop[class*='-leave'] { animation-direction: reverse !important; }
+  .ws-studio-drawer .ant-drawer-content-wrapper { transition: none !important; }
+}
+@keyframes ws-studio-fade { from { opacity: 0; } to { opacity: 1; } }
